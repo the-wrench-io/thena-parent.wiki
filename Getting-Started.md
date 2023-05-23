@@ -32,7 +32,7 @@ Backend and frontend are found in tasks-parent.
 Before running the application, make sure the database is running.  
 
 **Running the database:**   
-`docker-compose doc/tasks-docker-db.yml up -d`
+`docker-compose -f doc/tasks-docker-db.yml up -d`
 
 **Running the backend:**  
 `cd extensions/tasks-parent/quarkus-dev-app`    
