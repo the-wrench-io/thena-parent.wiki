@@ -12,7 +12,8 @@ All commands written are to be run from the project root.
 
 The project is built with maven and yarn.  
 Java version 17 is required, if using sdkman run `sdk env` to set the correct java version.  
-The project contains a docker-compose file that can is used to start a postgres database.  
+**Note:** *it is recommended to use sdkman for managing parallel versions of multiple SDKs, for the installation guide see [here](https://sdkman.io/install)*  
+The project contains a docker-compose file that is used to start a PostgreSQL database.  
 
 ### **Installing dependencies**
 ---
@@ -46,15 +47,26 @@ Before running the application, make sure the database is running.
 ### **Database info**  
 ---
 
-The database is a postgres database running in a docker container.  
-Adminer is a web ui for managing the database that is also running in a docker container.  
+The database is a PostgreSQL database running in a Docker container.  
+Adminer is a web UI for managing the database that is also running in a Docker container.  
 It can be accessed at http://localhost:8091/  
-Connection details:  
-- host: localhost
-- port: 32788
-- database: tasks_db
+
+To access the database via Adminer, use the following connection details (accessing from a container):  
+- system: PostgreSQL
+- server: thena_tasks_pg_db
 - user: postgres
 - password: postgres
+- database: tasks_db
+
+To access the database using psql, pgAdmin, or a similar tool (accessing from local machine):
+- host: localhost
+- port: 32788
+- user: postgres
+- password: postgres
+- database: tasks_db
+
+Example psql command:  
+`psql -h localhost -p 32788 -d tasks_db -U postgres`
 
 The database can be populated with sample data:  
 http://localhost:8080/q/tasks/api/demo/populate/1000
